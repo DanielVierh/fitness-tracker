@@ -127,6 +127,22 @@ function build_hint(category, data) {
   return `${lead}: zuletzt ${format_days_since(data.daysSince)}, ${weekText}.`;
 }
 
+function format_daily_score_change(scoreChange) {
+  const absoluteChange = Math.abs(scoreChange);
+  if (scoreChange > 0) {
+    return `${absoluteChange} Prozentpunkte besser als gestern.`;
+  }
+  if (scoreChange < 0) {
+    return `${absoluteChange} Prozentpunkte schlechter als gestern.`;
+  }
+  return "0 Prozentpunkte Veränderung zu gestern.";
+}
+
+function build_hint_with_daily_change(category, data, scoreChange) {
+  const baseHint = build_hint(category, data);
+  return `${baseHint} Tagestrend: ${format_daily_score_change(scoreChange)}`;
+}
+
 //* ANCHOR - Ampelfarben: ab 70 % grün, ab 40 % gelb, darunter rot
 function traffic_light_level(score) {
   if (score >= 70) return "good";
@@ -183,20 +199,37 @@ export function render_training_dashboard(save_Object, today = new Date()) {
   if (!cardioContainer || !strengthContainer) return;
 
   const balance = compute_training_balance(save_Object?.trainings, today);
+  const comparisonDay = new Date(today.getTime());
+  comparisonDay.setDate(comparisonDay.getDate() - 1);
+  const previousBalance = compute_training_balance(
+    save_Object?.trainings,
+    comparisonDay,
+  );
 
   const cardioCategory = { label: "Cardio-Training", unit: "Min" };
   const strengthCategory = { label: "Krafttraining", unit: "Einheiten" };
+  const cardioScoreChange = balance.cardio.score - previousBalance.cardio.score;
+  const strengthScoreChange =
+    balance.strength.score - previousBalance.strength.score;
 
   cardioContainer.innerHTML = build_card_markup(
     "Cardio-Stand",
     balance.cardio.score,
-    build_hint(cardioCategory, balance.cardio),
+    build_hint_with_daily_change(
+      cardioCategory,
+      balance.cardio,
+      cardioScoreChange,
+    ),
     balance.cardio.isFocus,
   );
   strengthContainer.innerHTML = build_card_markup(
     "Kraft-Stand",
     balance.strength.score,
-    build_hint(strengthCategory, balance.strength),
+    build_hint_with_daily_change(
+      strengthCategory,
+      balance.strength,
+      strengthScoreChange,
+    ),
     balance.strength.isFocus,
   );
 
