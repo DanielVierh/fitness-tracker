@@ -22,31 +22,48 @@
 }
 
 .training-dashboard__card {
-  --dashboard-color: #{$color-main};
+  --dashboard-color: #68eaff;
+  --dashboard-accent-rgb: 104, 234, 255;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px 12px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  box-shadow: 0 0 6px $color-main;
-  background: linear-gradient(to bottom, $color-primary-4, transparent);
+  min-width: 0;
+  padding: 20px 12px 22px;
+  border: 1px solid rgba(var(--dashboard-accent-rgb), 0.3);
+  border-radius: 18px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(var(--dashboard-accent-rgb), 0.16), transparent 60%),
+    linear-gradient(160deg, #18212b, #0d111a 75%);
   text-align: center;
   animation: statsReveal 600ms ease backwards;
   transition: transform 220ms ease, box-shadow 220ms ease;
 
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--dashboard-color), transparent);
+    box-shadow: 0 0 12px var(--dashboard-color);
+  }
+
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 14px $color-main;
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.3),
+      0 0 22px rgba(var(--dashboard-accent-rgb), 0.18);
   }
 
   &.training-dashboard__card--cardio {
-    --dashboard-color: #ffb300;
+    --dashboard-color: #ffca70;
+    --dashboard-accent-rgb: 255, 181, 75;
     animation-delay: 80ms;
-
-    &:hover {
-      box-shadow: 0 0 14px #ffb300;
-    }
   }
 
   &.training-dashboard__card--strength {
@@ -55,48 +72,64 @@
 }
 
 .training-dashboard__title {
-  margin: 0 0 12px 0;
-  font-size: 16px;
-  letter-spacing: 1px;
+  margin: 0 0 16px;
+  font-size: clamp(10px, 3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--dashboard-color);
 }
 
 .training-dashboard__ring {
   position: relative;
-  width: min(100%, 150px);
+  width: min(100%, 160px);
   aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.045), transparent 65%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.25);
+  }
 
   svg {
+    position: relative;
     width: 100%;
     height: 100%;
+    overflow: visible;
     transform: rotate(-90deg);
   }
 
   &--good {
-    --dashboard-color: #4caf50;
+    --dashboard-ring-color: #55ffa3;
   }
 
   &--warning {
-    --dashboard-color: #ffc107;
+    --dashboard-ring-color: #ffdc5e;
   }
 
   &--danger {
-    --dashboard-color: #f44336;
+    --dashboard-ring-color: #ff6376;
   }
 }
 
 .training-dashboard__track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 10;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 7;
 }
 
 .training-dashboard__progress {
   fill: none;
-  stroke: var(--dashboard-color);
-  stroke-width: 10;
+  stroke: var(--dashboard-ring-color);
+  stroke-width: 7;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 4px var(--dashboard-color));
+  filter: drop-shadow(0 0 4px var(--dashboard-ring-color))
+    drop-shadow(0 0 8px var(--dashboard-ring-color));
   animation: ringDraw 1.2s cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
 }
 
@@ -106,20 +139,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  font-weight: bold;
+  color: #fff;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.22);
 
   small {
-    font-size: 14px;
-    margin-left: 2px;
+    margin-left: 3px;
+    color: var(--dashboard-ring-color);
+    font-size: 0.42em;
+    letter-spacing: 0;
   }
 }
 
 .training-dashboard__hint {
-  margin: 12px 0 0 0;
+  max-width: 30ch;
+  margin: 16px 0 0;
   font-size: 13px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  color: rgba(235, 242, 250, 0.82);
 
   &.is-focus {
     color: var(--dashboard-color);
