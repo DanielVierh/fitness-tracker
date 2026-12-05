@@ -374,7 +374,24 @@ export function render_trainings(save_Object, spezific_date, options = {}) {
         );
         if (trainingComparison) details.appendChild(trainingComparison);
         details.appendChild(deleteButton);
-        details.appendChild(table);
+
+        const exerciseSummary = document.createElement("section");
+        exerciseSummary.classList.add("training-entry__exercises");
+        const exerciseHeading = document.createElement("h4");
+        exerciseHeading.textContent = "Absolvierte Übungen";
+        exerciseSummary.appendChild(exerciseHeading);
+        const scrollHint = document.createElement("p");
+        scrollHint.classList.add("training-entry__scroll-hint");
+        scrollHint.textContent = "Tabelle horizontal scrollen";
+        exerciseSummary.appendChild(scrollHint);
+        const tableScroll = document.createElement("div");
+        tableScroll.classList.add("training-entry__table-scroll");
+        tableScroll.tabIndex = 0;
+        tableScroll.setAttribute("role", "region");
+        tableScroll.setAttribute("aria-label", "Absolvierte Übungen");
+        tableScroll.appendChild(table);
+        exerciseSummary.appendChild(tableScroll);
+        details.appendChild(exerciseSummary);
 
         const muscleSummary = document.createElement("section");
         muscleSummary.classList.add("training-entry__muscles");

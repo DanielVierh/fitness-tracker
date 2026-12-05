@@ -941,47 +941,9 @@
       width: 100%;
       margin-top: 10px;
 
-      // Trainings-Tabelle: Textspalten (1+6) breiter, Zahlen kompakter
       table {
         width: 100%;
         table-layout: fixed;
-      }
-
-      .training-entry__table {
-        th {
-          font-size: 0.72rem;
-          line-height: 1.25;
-          overflow-wrap: anywhere;
-        }
-
-        td {
-          overflow-wrap: anywhere;
-        }
-
-        th:nth-child(1),
-        td:nth-child(1) {
-          width: 42%;
-          text-align: left;
-        }
-
-        th:nth-child(2),
-        td:nth-child(2),
-        th:nth-child(3),
-        td:nth-child(3),
-        th:nth-child(4),
-        td:nth-child(4),
-        th:nth-child(5),
-        td:nth-child(5) {
-          width: 9.5%;
-          text-align: center;
-          white-space: nowrap;
-        }
-
-        th:nth-child(6),
-        td:nth-child(6) {
-          width: 20%;
-          text-align: left;
-        }
       }
 
       &[hidden] {
@@ -989,6 +951,7 @@
       }
     }
 
+    &__exercises,
     &__muscles {
       margin-top: 16px;
       padding: 14px;
@@ -1006,7 +969,7 @@
         color: rgba(255, 255, 255, 0.75);
       }
 
-      .muscle-summary-table {
+      table {
         margin: 0;
         background: transparent;
         box-shadow: none;
@@ -1018,16 +981,6 @@
           padding: 10px 6px;
           border: 0;
           border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-
-          &:first-child {
-            width: 42%;
-            text-align: left;
-          }
-
-          &:last-child {
-            width: 34%;
-            text-align: right;
-          }
         }
 
         th {
@@ -1041,8 +994,82 @@
           background: transparent;
         }
 
-        .muscle-summary-total td {
+        tr:last-child td {
           border-bottom: 0;
+        }
+      }
+    }
+
+    &__table-scroll {
+      overflow-x: auto;
+
+      &:focus-visible {
+        outline: 2px solid $color-main;
+        outline-offset: 2px;
+      }
+    }
+
+    &__exercises {
+      clear: both;
+
+      .training-entry__scroll-hint {
+        display: none;
+        margin: 0 0 10px;
+        font-size: 0.75rem;
+      }
+
+      .training-entry__table {
+        min-width: 560px;
+
+        th:first-child,
+        td:first-child {
+          width: 30%;
+          text-align: left;
+        }
+
+        th:nth-child(2),
+        td:nth-child(2),
+        th:nth-child(3),
+        td:nth-child(3) {
+          width: 9%;
+        }
+
+        th:nth-child(4),
+        td:nth-child(4),
+        th:nth-child(5),
+        td:nth-child(5) {
+          width: 15%;
+        }
+
+        th:last-child,
+        td:last-child {
+          width: 22%;
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 631px) {
+        .training-entry__scroll-hint {
+          display: block;
+        }
+      }
+    }
+
+    &__muscles {
+      .muscle-summary-table {
+        th:first-child,
+        td:first-child {
+          width: 42%;
+          text-align: left;
+        }
+
+        th:last-child,
+        td:last-child {
+          width: 34%;
+          text-align: right;
+        }
+
+        .muscle-summary-total td {
           color: #a9eaff;
           font-weight: bold;
         }
