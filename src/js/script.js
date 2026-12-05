@@ -3146,16 +3146,15 @@ function observer() {
     const trainingsdate = new Date(save_Object.training_start);
     const trainingsEnd_timestamp = new Date();
     const duration = minutesDiff(trainingsEnd_timestamp, trainingsdate);
-    document.getElementById("lbl_time").innerHTML = `Zeit: ${duration}`;
+    document.getElementById("lbl_time").textContent = duration;
     //* Update solved exercises
-    document.getElementById("lbl_overview_exercises").innerHTML =
-      `Absolvierte Übungen: ${sum_of_exercises()}`;
+    document.getElementById("lbl_overview_exercises").textContent =
+      sum_of_exercises();
     //*Update solved sets
-    document.getElementById("lbl_overview_sets").innerHTML =
-      `Absolvierte Sätze: ${sum_of_sets()}`;
+    document.getElementById("lbl_overview_sets").textContent = sum_of_sets();
     //*Update moved Weight
-    document.getElementById("lbl_overview_weight").innerHTML =
-      `Bewegtes Gewicht: ${sum_of_weight(save_Object.current_training).weightWithCommas} Kg`;
+    document.getElementById("lbl_overview_weight").textContent =
+      `${sum_of_weight(save_Object.current_training).weightWithCommas} Kg`;
 
     render_active_training_muscle_summary();
   } else {
