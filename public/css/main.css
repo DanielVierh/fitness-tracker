@@ -1953,30 +1953,82 @@ body.active-training .modal-exercises .timer-button {
 .modal-trainints .training-entry__details .training-entry__table td {
   overflow-wrap: anywhere;
 }
-.modal-trainints .training-entry__details th:nth-child(1),
-.modal-trainints .training-entry__details td:nth-child(1) {
+.modal-trainints .training-entry__details .training-entry__table th:nth-child(1),
+.modal-trainints .training-entry__details .training-entry__table td:nth-child(1) {
   width: 42%;
   text-align: left;
 }
-.modal-trainints .training-entry__details th:nth-child(2),
-.modal-trainints .training-entry__details td:nth-child(2),
-.modal-trainints .training-entry__details th:nth-child(3),
-.modal-trainints .training-entry__details td:nth-child(3),
-.modal-trainints .training-entry__details th:nth-child(4),
-.modal-trainints .training-entry__details td:nth-child(4),
-.modal-trainints .training-entry__details th:nth-child(5),
-.modal-trainints .training-entry__details td:nth-child(5) {
+.modal-trainints .training-entry__details .training-entry__table th:nth-child(2),
+.modal-trainints .training-entry__details .training-entry__table td:nth-child(2),
+.modal-trainints .training-entry__details .training-entry__table th:nth-child(3),
+.modal-trainints .training-entry__details .training-entry__table td:nth-child(3),
+.modal-trainints .training-entry__details .training-entry__table th:nth-child(4),
+.modal-trainints .training-entry__details .training-entry__table td:nth-child(4),
+.modal-trainints .training-entry__details .training-entry__table th:nth-child(5),
+.modal-trainints .training-entry__details .training-entry__table td:nth-child(5) {
   width: 9.5%;
   text-align: center;
   white-space: nowrap;
 }
-.modal-trainints .training-entry__details th:nth-child(6),
-.modal-trainints .training-entry__details td:nth-child(6) {
+.modal-trainints .training-entry__details .training-entry__table th:nth-child(6),
+.modal-trainints .training-entry__details .training-entry__table td:nth-child(6) {
   width: 20%;
   text-align: left;
 }
 .modal-trainints .training-entry__details[hidden] {
   display: none;
+}
+.modal-trainints .training-entry__muscles {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(5, 20, 33, 0.8);
+}
+.modal-trainints .training-entry__muscles h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+.modal-trainints .training-entry__muscles p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+.modal-trainints .training-entry__muscles .muscle-summary-table {
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.modal-trainints .training-entry__muscles .muscle-summary-table th,
+.modal-trainints .training-entry__muscles .muscle-summary-table td {
+  padding: 10px 6px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.modal-trainints .training-entry__muscles .muscle-summary-table th:first-child,
+.modal-trainints .training-entry__muscles .muscle-summary-table td:first-child {
+  width: 42%;
+  text-align: left;
+}
+.modal-trainints .training-entry__muscles .muscle-summary-table th:last-child,
+.modal-trainints .training-entry__muscles .muscle-summary-table td:last-child {
+  width: 34%;
+  text-align: right;
+}
+.modal-trainints .training-entry__muscles .muscle-summary-table th {
+  background: transparent;
+  color: #a9bdcc;
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+.modal-trainints .training-entry__muscles .muscle-summary-table tr:nth-child(even) {
+  background: transparent;
+}
+.modal-trainints .training-entry__muscles .muscle-summary-table .muscle-summary-total td {
+  border-bottom: 0;
+  color: #a9eaff;
+  font-weight: bold;
 }
 
 .newExercise {

@@ -957,35 +957,95 @@
         td {
           overflow-wrap: anywhere;
         }
-      }
 
-      th:nth-child(1),
-      td:nth-child(1) {
-        width: 42%;
-        text-align: left;
-      }
+        th:nth-child(1),
+        td:nth-child(1) {
+          width: 42%;
+          text-align: left;
+        }
 
-      th:nth-child(2),
-      td:nth-child(2),
-      th:nth-child(3),
-      td:nth-child(3),
-      th:nth-child(4),
-      td:nth-child(4),
-      th:nth-child(5),
-      td:nth-child(5) {
-        width: 9.5%;
-        text-align: center;
-        white-space: nowrap;
-      }
+        th:nth-child(2),
+        td:nth-child(2),
+        th:nth-child(3),
+        td:nth-child(3),
+        th:nth-child(4),
+        td:nth-child(4),
+        th:nth-child(5),
+        td:nth-child(5) {
+          width: 9.5%;
+          text-align: center;
+          white-space: nowrap;
+        }
 
-      th:nth-child(6),
-      td:nth-child(6) {
-        width: 20%;
-        text-align: left;
+        th:nth-child(6),
+        td:nth-child(6) {
+          width: 20%;
+          text-align: left;
+        }
       }
 
       &[hidden] {
         display: none;
+      }
+    }
+
+    &__muscles {
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: rgba(5, 20, 33, 0.8);
+
+      h4 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+      }
+
+      p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .muscle-summary-table {
+        margin: 0;
+        background: transparent;
+        box-shadow: none;
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+
+        th,
+        td {
+          padding: 10px 6px;
+          border: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+          &:first-child {
+            width: 42%;
+            text-align: left;
+          }
+
+          &:last-child {
+            width: 34%;
+            text-align: right;
+          }
+        }
+
+        th {
+          background: transparent;
+          color: #a9bdcc;
+          font-size: 0.75rem;
+          font-weight: normal;
+        }
+
+        tr:nth-child(even) {
+          background: transparent;
+        }
+
+        .muscle-summary-total td {
+          border-bottom: 0;
+          color: #a9eaff;
+          font-weight: bold;
+        }
       }
     }
   }

@@ -8,6 +8,7 @@ import { sum_of_weight } from "./sum_of_weight";
 import { createTable } from "./create_table.js";
 import { time_between_dates } from "./time_between_days.js";
 import { classify_training_for_comparison } from "./training_classification.js";
+import { create_muscle_summary_table } from "./muscle_summary.js";
 
 const trainingNumberFormatter = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 1,
@@ -374,6 +375,20 @@ export function render_trainings(save_Object, spezific_date, options = {}) {
         if (trainingComparison) details.appendChild(trainingComparison);
         details.appendChild(deleteButton);
         details.appendChild(table);
+
+        const muscleSummary = document.createElement("section");
+        muscleSummary.classList.add("training-entry__muscles");
+        const muscleHeading = document.createElement("h4");
+        muscleHeading.textContent = "Muskelgruppenübersicht";
+        muscleSummary.appendChild(muscleHeading);
+        if (exc.length > 0) {
+          muscleSummary.appendChild(create_muscle_summary_table(exc));
+        } else {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.textContent = "Keine Übungen erfasst.";
+          muscleSummary.appendChild(emptyMessage);
+        }
+        details.appendChild(muscleSummary);
 
         trainingEntry.appendChild(details);
         trainings_wrapper.appendChild(trainingEntry);
