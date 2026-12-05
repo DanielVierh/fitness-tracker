@@ -1207,6 +1207,11 @@ tr:nth-child(even) {
   position: static;
   margin: 0 auto 20px;
 }
+body.active-training .modal-exercises .timer-button {
+  position: fixed;
+  margin: 0;
+  z-index: 1;
+}
 .modal-exercises .active-training-sect {
   width: 100%;
   max-width: 600px;
